@@ -1,0 +1,11 @@
+<Project>
+  <!-- Shared settings for every SDK-style project in this repository.
+       src/Legacy has its own Directory.Build.props and does not import this one. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+</Project>

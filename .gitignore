@@ -1,0 +1,7 @@
+bin/
+obj/
+.vs/
+*.user
+node_modules/
+# packages.config restore folder for src/Legacy
+/packages/

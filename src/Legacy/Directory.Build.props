@@ -1,0 +1,4 @@
+<Project>
+  <!-- Stops MSBuild from importing the root Directory.Build.props (net8.0 settings)
+       into this old-style .NET Framework project. Intentionally empty. -->
+</Project>

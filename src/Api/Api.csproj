@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <RootNamespace>DepsTest.Api</RootNamespace>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Exact versions -->
+    <PackageReference Include="Serilog.AspNetCore" Version="8.0.1" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
+    <PackageReference Include="FluentValidation" Version="11.9.0" />
+    <PackageReference Include="AutoMapper" Version="12.0.1" />
+
+    <!-- Floating version: newest 8.x on restore -->
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="8.*" />
+
+    <!-- Version range: 13.0 inclusive to 14.0 exclusive -->
+    <PackageReference Include="Newtonsoft.Json" Version="[13.0,14.0)" />
+
+    <!-- Build-time analyzer, not shipped with the app -->
+    <PackageReference Include="StyleCop.Analyzers" Version="1.1.118">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Vendored third-party DLL checked into lib/, not restored from NuGet -->
+    <Reference Include="Semver">
+      <HintPath>..\..\lib\Semver\2.3.0\Semver.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Data\Data.csproj" />
+  </ItemGroup>
+
+</Project>

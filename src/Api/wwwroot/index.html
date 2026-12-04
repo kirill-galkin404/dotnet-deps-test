@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Todos</title>
+  <!-- Vendored copies in wwwroot/lib -->
+  <link rel="stylesheet" href="lib/bootstrap/css/bootstrap.css">
+  <!-- Loaded from public CDNs at runtime -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://unpkg.com/htmx.org@1.9.12/dist/htmx.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body class="container">
+  <h1><i class="fa-solid fa-list-check"></i> Todos</h1>
+  <div hx-get="/api/todos" hx-trigger="load" hx-swap="innerHTML">Loading…</div>
+  <canvas id="done-chart" width="400" height="200"></canvas>
+
+  <script src="lib/jquery/jquery-1.12.4.js"></script>
+  <script src="lib/bootstrap/js/bootstrap.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

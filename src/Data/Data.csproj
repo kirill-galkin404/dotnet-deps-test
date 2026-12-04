@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>DepsTest.Data</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Versions come from Directory.Packages.props -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
+    <PackageReference Include="Dapper" />
+    <!-- Overrides the central 8.0.11 for this project only -->
+    <PackageReference Include="Microsoft.Data.Sqlite" VersionOverride="8.0.10" />
+  </ItemGroup>
+
+</Project>
