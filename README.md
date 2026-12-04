@@ -14,6 +14,7 @@ A small .NET solution for testing dependency inventory tools. It declares depend
 | `src/Legacy` | Old-style .NET Framework 4.8 project with `packages.config` and `HintPath` references into `packages/` |
 | `tests/Api.Tests` | xUnit tests with Moq and coverlet |
 | `lib/Semver/2.3.0` | Vendored open-source DLL, with its license and checksums |
+| `collateral/` | A second, older solution (.NET 6, netstandard2.0, net48) with versions in MSBuild properties and child elements, a private feed and no lockfile. See [collateral/README.md](collateral/README.md) |
 
 Some packages are old on purpose (Newtonsoft.Json 9.0.1, log4net 2.0.8, EntityFramework 6.2.0, AutoMapper 12.0.1, jQuery 1.12.4, Bootstrap 3.4.1), so support and vulnerability checks have something to flag. Don't use this code as a template.
 

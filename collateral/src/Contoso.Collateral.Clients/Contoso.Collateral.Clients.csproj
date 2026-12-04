@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- From the private contoso-internal feed (see nuget.config); not on nuget.org -->
+    <PackageReference Include="Contoso.Core.APIClient" Version="3.3.0" />
+    <PackageReference Include="Contoso.Core.OAuth" Version="2.1.0" />
+  </ItemGroup>
+</Project>

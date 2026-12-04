@@ -1,0 +1,17 @@
+<Project>
+  <!-- Collateral solution settings. This file stops MSBuild from importing the
+       repository-root Directory.Build.props (net8.0), so nothing here inherits it. -->
+  <PropertyGroup>
+    <LangVersion>10.0</LangVersion>
+    <Company>Contoso</Company>
+    <Product>Contoso Collateral</Product>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+
+  <!-- Package versions shared through MSBuild properties -->
+  <PropertyGroup>
+    <AutofacVersion>6.3.0</AutofacVersion>
+    <AutofacExtensionsVersion>7.2.0</AutofacExtensionsVersion>
+    <NLogVersion>4.7.15</NLogVersion>
+  </PropertyGroup>
+</Project>

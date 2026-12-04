@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="MassTransit">
+      <Version>7.3.1</Version>
+    </PackageReference>
+    <PackageReference Include="MassTransit.RabbitMQ">
+      <Version>7.3.1</Version>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Contoso.Collateral.Contracts\Contoso.Collateral.Contracts.csproj" />
+  </ItemGroup>
+</Project>

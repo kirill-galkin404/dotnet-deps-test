@@ -1,0 +1,8 @@
+<Project>
+  <!-- Data-access package versions. Imported explicitly by Contoso.Collateral.Data.csproj. -->
+  <PropertyGroup>
+    <DapperVersion>2.0.123</DapperVersion>
+    <DapperContribVersion>2.0.78</DapperContribVersion>
+    <SqlClientVersion>4.8.5</SqlClientVersion>
+  </PropertyGroup>
+</Project>

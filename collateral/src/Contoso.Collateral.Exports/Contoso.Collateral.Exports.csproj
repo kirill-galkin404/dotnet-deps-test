@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>netstandard2.0;net48</TargetFrameworks>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+    <PackageReference Include="GemBox.Spreadsheet" Version="47.0.1418" />
+  </ItemGroup>
+  <!-- The net48 build still links the DLL from an old packages/ restore folder -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <Reference Include="GemBox.Spreadsheet, Version=47.0.0.1418, Culture=neutral, PublicKeyToken=b1b72c69714d4847, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\GemBox.Spreadsheet.47.0.1418\lib\net35\GemBox.Spreadsheet.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Contoso.Collateral.Contracts\Contoso.Collateral.Contracts.csproj" />
+  </ItemGroup>
+</Project>
