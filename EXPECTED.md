@@ -53,9 +53,9 @@ Should **not** appear:
 | 20 | Semver | DLL (from NuGet package semver 2.3.0) | 2.3.0 | — | bundled | runtime | lib/Semver/2.3.0/Semver.dll, referenced by HintPath in src/Api/Api.csproj | Assembly version 2.1.0.0. MIT |
 | 21 | jQuery | JavaScript | 1.12.4 | — | bundled | runtime | src/Api/wwwroot/lib/jquery/jquery-1.12.4.js | 1.x is end of life. Affected by CVE-2019-11358, CVE-2020-11022, CVE-2020-11023 |
 | 22 | Bootstrap | JavaScript + CSS | 3.4.1 | — | bundled | runtime | src/Api/wwwroot/lib/bootstrap/css/bootstrap.css, src/Api/wwwroot/lib/bootstrap/js/bootstrap.js | Bootstrap 3 is end of life. Two files, one dependency |
-| 23 | htmx (htmx.org) | JavaScript (CDN) | 1.9.12 | — | external | runtime | src/Api/wwwroot/index.html (unpkg.com) | |
+| 23 | htmx (htmx.org) | JavaScript (CDN) | 1.9.12 | — | external | runtime | src/Api/wwwroot/index.html (unpkg.com) | The npm name is in the URL: `htmx.org`. Licence 0BSD |
 | 24 | Chart.js (chart.js) | JavaScript (CDN) | 4.4.1 | — | external | runtime | src/Api/wwwroot/index.html (cdn.jsdelivr.net) | |
-| 25 | Font Awesome Free | CSS (CDN) | 6.5.1 | — | external | runtime | src/Api/wwwroot/index.html (cdnjs.cloudflare.com) | |
+| 25 | Font Awesome Free (@fortawesome/fontawesome-free) | CSS (CDN) | 6.5.1 | — | external | runtime | src/Api/wwwroot/index.html (cdnjs.cloudflare.com) | cdnjs calls it `font-awesome`, but the npm package `font-awesome` stops at 4.7.0. Record it as `@fortawesome/fontawesome-free`, whose licence is `CC-BY-4.0 AND MIT AND OFL-1.1` (Permissive) |
 | 26 | dayjs | npm | ^1.11.10 | 1.11.23 | declared | runtime | src/Api/ClientApp/package.json | |
 | 27 | sass | npm | 1.77.8 | 1.77.8 | declared | dev | src/Api/ClientApp/package.json | |
 
@@ -90,6 +90,10 @@ Should **not** appear:
 | jQuery, Bootstrap | 1.12.4, 3.4.1 | src/Api/wwwroot/lib |
 | htmx, Chart.js, Font Awesome | 1.9.12, 4.4.1, 6.5.1 | src/Api/wwwroot/index.html |
 | Visual Studio solution | Format 12.00, VS 17 | dotnet-deps-test.sln |
+
+Runtime rows. A scanner that lists runtimes (net8.0, net48, the 8.0 SDK, and ASP.NET Core 8.0, which `Microsoft.NET.Sdk.Web` brings on net8.0) should show no package licence for them: "—", not "Unknown". ASP.NET Core 8 has the same support dates as .NET 8.
+
+A Tech stack row named "ASP.NET Core 8" should read **ASP.NET Core 8.0**, even though no PackageReference names ASP.NET Core. A row named "Entity Framework Core 8" should read **8.0.11**, from `Microsoft.EntityFrameworkCore.Sqlite`. A row naming htmx should list **htmx 1.9.12** (`htmx.org`).
 
 Support status to flag: .NET 8 is an LTS release whose support ended on 10 November 2026, so net8.0, the 8.0 SDK, ASP.NET Core 8 and EF Core 8 should all show as out of support. .NET Framework 4.8 is still supported as part of Windows.
 
@@ -168,7 +172,7 @@ All rows are ecosystem NuGet and origin `declared`, except row 19. Its origin is
 | .NET Standard (target) | netstandard2.0 | `TargetFramework`/`TargetFrameworks` in all libraries |
 | .NET Framework (target) | 4.8 (net48) | `TargetFrameworks` in Business, Data, Exports, Logging, Templates |
 | C# | 10.0 | collateral/Directory.Build.props `LangVersion` |
-| ASP.NET Core | 6 (controllers, API versioning, Swagger) | `Microsoft.NET.Sdk.Web` on net6.0 |
+| ASP.NET Core | 6 (controllers, API versioning, Swagger). Both solutions' ASP.NET Core must survive when a scanner merges the two: 8.0 for the root, 6.0 here | `Microsoft.NET.Sdk.Web` on net6.0 |
 | .NET SDK | not pinned by this solution (see the note on the root `global.json` above) | none |
 | SQL Server | version not declared | System.Data.SqlClient, Dapper, `ConnectionStrings` in src/Contoso.Collateral.Api/appsettings.json |
 | RabbitMQ | version not declared | MassTransit.RabbitMQ 7.3.1, `RabbitMq:Host` in appsettings.json |
